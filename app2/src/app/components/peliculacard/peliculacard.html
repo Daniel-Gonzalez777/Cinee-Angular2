@@ -1,0 +1,60 @@
+<div class="filtros-genero">
+  <h3>Filtrar estrenos por género:</h3>
+  <div class="botones-genero">
+    <button 
+      class="boton-genero" 
+      [class.activo]="generoSeleccionado === 'todos'"
+      (click)="cambiarGenero('todos')">
+      Todos
+    </button>
+    @for (genero of generosDisponibles; track genero) {
+      <button 
+        class="boton-genero"
+        [class.activo]="generoSeleccionado === genero"
+        (click)="cambiarGenero(genero)">
+        {{ genero }}
+      </button>
+    }
+  </div>
+  <button (click)="toggleDescripciones()" class="boton-toggle">
+    {{ mostrarDescripciones ? 'Ocultar' : 'Mostrar' }} Descripciones
+  </button>
+</div>
+
+<div class="peliculas">
+  @for (peli of peliculasFiltradas; track peli) {
+    <div class="tarjeta" 
+         [class.pelicula-buena]="peli.esBuena"
+         [class.pelicula-mala]="!peli.esBuena">
+      
+      <img [src]="peli.img" [alt]="peli.titulo" class="imagen-pelicula">
+      
+      <div class="calificacion-container" [ngClass]="getClasesCalificacion(peli.calificacion)">
+        <div class="calificacion-numero">
+          {{ peli.calificacion }}
+        </div>
+        <div class="calificacion-texto">
+          {{ getCalificacionTexto(peli.calificacion) }}
+        </div>
+      </div>
+      
+      <div class="info-pelicula">
+        <h3>{{ peli.titulo }}</h3>
+        <p class="genero">{{ peli.genero }}</p>
+        <p class="director">Dir: {{ peli.director }}</p>
+        <p class="duracion">{{ peli.duracion }}</p>
+        @if (mostrarDescripciones) {
+          <p class="descripcion">{{ peli.descripcion }}</p>
+        }
+      </div>
+      
+      <div class="badge-calidad" [class]="peli.esBuena ? 'buena' : 'mala'">
+        {{ peli.esBuena ? '⭐ Buena' : '👎 Mala' }}
+      </div>
+      
+      <a routerLink="/comprarboletas" class="boton" [ngClass]="getClasesBoton(peli.esBuena)">
+        Comprar
+      </a>
+    </div>
+  }
+</div>
